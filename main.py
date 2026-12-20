@@ -14,10 +14,13 @@ Design choices, aimed at a short forward window nobody has seen:
     a 24h EMA trend filter. In a falling tape the gate keeps the
     bot in cash, which is how it beats buy-and-hold there; in a
     rising tape it concentrates in the two strongest names.
-  * Concentration with a leash: top 2 by score, sized inverse to
+  * Concentration with a leash: top 4 by score, sized inverse to
     realised volatility, total exposure capped near 90% of
-    equity and each name under the harness weight cap, so one
-    memecoin gap cannot breach the drawdown guardrail alone.
+    equity and each name under the harness weight cap (25% a
+    name, so fewer than four names could not even reach full
+    exposure and would lag buy-and-hold in any broad rally),
+    so one memecoin gap cannot breach the drawdown guardrail
+    alone.
   * Rebalance every 6 bars, not every bar: hourly DEX bars carry
     modelled slippage plus constant-product impact, so churn is
     a tax. Six hours is fast enough to leave a broken trend and
@@ -42,7 +45,7 @@ sys.path.insert(0, os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "vendor"))
 import makefun_bars
 
-TOP_N = 2
+TOP_N = 4
 REBALANCE_EVERY = 6
 EXPOSURE = 0.90
 STOP_LOSS = 0.09
